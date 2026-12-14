@@ -1,120 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Rating Page</title>
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            background: linear-gradient(to right, #ecf0f1, #3498db);
-            /* Update color values */
-            margin: 0;
-        }
-
-        .rating-container {
-            background: linear-gradient(to right, #ffffff, #f0f0f0);
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
-            text-align: center;
-        }
-
-        h2 {
-            margin-bottom: 20px;
-            font-size: 28px;
-            color: #333;
-        }
-
-        .rating-stars {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .star {
-            display: inline-block;
-            width: 60px;
-            height: 60px;
-            font-size: 36px;
-            color: #aaa;
-            transition: transform 0.2s, color 0.3s ease-in-out;
-            cursor: pointer;
-        }
-
-        .star:hover,
-        .star.selected {
-            color: #f8d400;
-            transform: scale(1.2);
-            /* Add a slight scale on hover or when selected */
-        }
-
-
-
-
-        .reaction-emoji {
-            font-size: 60px;
-            margin-top: 20px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9f2f7">
+  <meta name="description" content="A simple, interactive experience rating page.">
+  <title>Rate your experience</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
-
 <body>
-    <div class="rating-container">
-        <h2>How was your experience?</h2>
-        <div class="rating-stars">
-            <div class="star" onclick="selectStars(1)">★</div>
-            <div class="star" onclick="selectStars(2)">★</div>
-            <div class="star" onclick="selectStars(3)">★</div>
-            <div class="star" onclick="selectStars(4)">★</div>
-            <div class="star" onclick="selectStars(5)">★</div>
+  <main class="rating-card" id="rating-card">
+    <div class="card-content" id="card-content">
+      <header class="card-header">
+        <div class="heading-copy">
+          <span class="heading-rule" aria-hidden="true"></span>
+          <h1>How was your experience?</h1>
+          <p>Rate your visit in a tap.</p>
         </div>
-        <div class="reaction-emoji"></div>
+        <div class="score-display" aria-hidden="true">
+          <span id="score-number">—</span><span class="score-total">/ 5</span>
+        </div>
+      </header>
+
+      <form id="rating-form">
+        <div class="star-row" id="star-row" role="radiogroup" aria-label="Rate your experience from one to five stars">
+          <button type="button" class="star" role="radio" aria-label="1 star" aria-checked="false" tabindex="0" data-value="1"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6.1 12.3 13.6 2-9.8 9.6 2.3 13.5L24 35l-12.2 6.4 2.3-13.5-9.8-9.6 13.6-2L24 4Z"></path></svg></button>
+          <button type="button" class="star" role="radio" aria-label="2 stars" aria-checked="false" tabindex="-1" data-value="2"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6.1 12.3 13.6 2-9.8 9.6 2.3 13.5L24 35l-12.2 6.4 2.3-13.5-9.8-9.6 13.6-2L24 4Z"></path></svg></button>
+          <button type="button" class="star" role="radio" aria-label="3 stars" aria-checked="false" tabindex="-1" data-value="3"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6.1 12.3 13.6 2-9.8 9.6 2.3 13.5L24 35l-12.2 6.4 2.3-13.5-9.8-9.6 13.6-2L24 4Z"></path></svg></button>
+          <button type="button" class="star" role="radio" aria-label="4 stars" aria-checked="false" tabindex="-1" data-value="4"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6.1 12.3 13.6 2-9.8 9.6 2.3 13.5L24 35l-12.2 6.4 2.3-13.5-9.8-9.6 13.6-2L24 4Z"></path></svg></button>
+          <button type="button" class="star" role="radio" aria-label="5 stars" aria-checked="false" tabindex="-1" data-value="5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 6.1 12.3 13.6 2-9.8 9.6 2.3 13.5L24 35l-12.2 6.4 2.3-13.5-9.8-9.6 13.6-2L24 4Z"></path></svg></button>
+        </div>
+
+        <div class="rating-readout" aria-live="polite" role="status">
+          <span id="rating-label">Choose a rating</span>
+        </div>
+        <div class="rating-track" aria-hidden="true"><span id="rating-fill"></span></div>
+
+        <div class="note-section" id="note-section" hidden>
+          <label for="feedback-note" id="note-label">What could we improve? <span>Optional</span></label>
+          <textarea id="feedback-note" name="note" rows="3" maxlength="300" placeholder="Tell us a little more..."></textarea>
+          <span class="character-count" id="character-count">0 / 300</span>
+        </div>
+
+        <div class="card-footer">
+          <button class="save-button" id="save-button" type="submit" disabled>Save feedback <span aria-hidden="true">↗</span></button>
+          <p>Saved only in this browser.</p>
+        </div>
+      </form>
     </div>
-    <script>
-        let selectedStars = 0;
 
-        function selectStars(stars) {
-            selectedStars = stars;
-            updateStars();
-        }
-
-        function updateStars() {
-            const stars = document.querySelectorAll('.star');
-            stars.forEach((star, index) => {
-                star.classList.toggle('selected', index < selectedStars);
-            });
-
-            const emojiCode = getEmojiCode(selectedStars);
-            const reactionEmoji = document.querySelector('.reaction-emoji');
-            reactionEmoji.textContent = emojiCode;
-        }
-
-        function getEmojiCode(rating) {
-            if (rating === 5) {
-                return '🤩';
-            } else if (rating >= 4) {
-                return '😊';
-            } else if (rating >= 3) {
-                return '😐';
-            } else if (rating >= 2) {
-                return '😕';
-            } else {
-                return '😞';
-            }
-        }
-    </script>
-    <a id="floating-button" href="https://www.instagram.com/arycodes" target="_blank"
-        style="position:fixed;bottom:20px;right:20px;background-color:#fff;color:#000;border:none;border-radius:50%;padding:15px;cursor:pointer;box-shadow:0 4px 8px rgba(0,0,0,0.2);transition:background-color 0.3s ease,transform 0.3s ease;display:flex;align-items:center;justify-content:center;text-decoration:none;transform-style:preserve-3d;perspective:1000px;">
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js"></script>
-        <i class="fab fa-instagram" style="font-size:24px;transform:rotateY(0deg);transition:transform 0.3s ease;"></i>
-    </a>
+    <section class="thanks-view" id="thanks-view" hidden tabindex="-1" aria-labelledby="thanks-title">
+      <div class="thanks-mark" aria-hidden="true">✓</div>
+      <h2 id="thanks-title">Thanks for the feedback.</h2>
+      <p id="thanks-copy">Your rating has been saved in this browser.</p>
+      <button type="button" class="again-button" id="again-button">Rate again <span aria-hidden="true">↗</span></button>
+    </section>
+  </main>
 </body>
-
 </html>
